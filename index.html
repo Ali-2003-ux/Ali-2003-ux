@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مساعد العناية بالنباتات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app-container">
+    <header class="main-header">
+      <div class="header-content">
+        <div class="logo-container">
+          <i data-lucide="leaf" class="logo-icon"></i>
+        </div>
+        <button id="settings-btn" class="btn-icon settings-btn" title="إعدادات API">
+          <i data-lucide="settings"></i>
+        </button>
+      </div>
+      <h1>مساعد العناية بالنباتات</h1>
+      <p>ارفع صورة لنبتتك واحصل على دليل رعاية فوري وشامل</p>
+    </header>
+
+    <main>
+      <!-- Upload Section -->
+      <section id="upload-section" class="card glass-panel">
+        <div class="upload-area" id="drop-zone">
+          <div class="upload-content" id="upload-placeholder">
+            <div class="icon-bg">
+              <i data-lucide="upload-cloud" class="upload-icon"></i>
+            </div>
+            <h3>اختر صورة النبتة</h3>
+            <p>اسحب الصورة هنا أو اضغط للاختيار</p>
+            <button class="btn btn-primary" onclick="document.getElementById('file-input').click()">
+              اختيار صورة
+            </button>
+          </div>
+
+          <div class="preview-container hidden" id="preview-container">
+            <img id="image-preview" src="" alt="Preview">
+            <button class="btn-icon remove-btn" id="remove-btn">
+              <i data-lucide="x"></i>
+            </button>
+            <div class="preview-overlay">
+              <span>جاهز للتحليل</span>
+            </div>
+          </div>
+
+          <input type="file" id="file-input" hidden accept="image/*">
+        </div>
+
+        <button id="analyze-btn" class="btn btn-primary full-width hidden">
+          <i data-lucide="scan-line"></i>
+          تحليل النبتة
+        </button>
+      </section>
+
+      <!-- Loading Section -->
+      <section id="loading-section" class="hidden">
+        <div class="loader-container">
+          <div class="spinner"></div>
+          <h3>جاري تحليل النبتة...</h3>
+          <p>نتعرف على النوع ونجهز تقرير العناية</p>
+        </div>
+      </section>
+
+      <!-- Report Section -->
+      <section id="report-section" class="hidden animate-up">
+        <div class="card glass-panel report-card">
+          <div class="report-header">
+            <div class="plant-icon">
+              <i data-lucide="sprout"></i>
+            </div>
+            <div class="plant-info">
+              <h2 id="plant-name">اسم النبتة</h2>
+              <p id="scientific-name" class="scientific">الاسم العلمي</p>
+              <p id="plant-desc" class="description">وصف النبتة...</p>
+            </div>
+          </div>
+
+          <div class="care-grid">
+            <div class="care-item water">
+              <div class="care-icon">
+                <i data-lucide="droplets"></i>
+              </div>
+              <div class="care-details">
+                <h4>الري</h4>
+                <p id="water-info">تفاصيل الري</p>
+              </div>
+            </div>
+
+            <div class="care-item light">
+              <div class="care-icon">
+                <i data-lucide="sun"></i>
+              </div>
+              <div class="care-details">
+                <h4>الإضاءة</h4>
+                <p id="light-info">تفاصيل الإضاءة</p>
+              </div>
+            </div>
+
+            <div class="care-item temp">
+              <div class="care-icon">
+                <i data-lucide="thermometer"></i>
+              </div>
+              <div class="care-details">
+                <h4>البيئة</h4>
+                <p id="env-info">تفاصيل البيئة</p>
+              </div>
+            </div>
+
+            <div class="care-item tips">
+              <div class="care-icon">
+                <i data-lucide="alert-circle"></i>
+              </div>
+              <div class="care-details">
+                <h4>نصائح إضافية</h4>
+                <ul id="tips-list"></ul>
+              </div>
+            </div>
+          </div>
+
+          <button id="reset-btn" class="btn btn-outline full-width">
+            <i data-lucide="refresh-cw"></i>
+            تحليل نبتة أخرى
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2024 مساعد العناية بالنباتات • مدعوم بالذكاء الاصطناعي</p>
+    </footer>
+
+    <!-- API Key Modal -->
+    <div id="settings-modal" class="modal hidden">
+      <div class="modal-content glass-panel">
+        <div class="modal-header">
+          <h3>إعدادات الذكاء الاصطناعي</h3>
+          <button id="close-modal" class="btn-icon"><i data-lucide="x"></i></button>
+        </div>
+        <div class="modal-body">
+          <p>للحصول على تحليل حقيقي، يرجى إدخال مفتاح Google Gemini API الخاص بك.</p>
+          <div class="input-group">
+            <label for="api-key">API Key</label>
+            <input type="password" id="api-key" placeholder="أدخل المفتاح هنا...">
+          </div>
+          <p class="hint">سيتم حفظ المفتاح في متصفحك فقط.</p>
+          <button id="save-key-btn" class="btn btn-primary full-width">حفظ وإغلاق</button>
+          <p class="hint link"><a href="https://aistudio.google.com/app/apikey" target="_blank">احصل على مفتاح مجاني من
+              هنا</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>
